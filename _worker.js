@@ -573,7 +573,7 @@ class MoveCarFrontend {
         async function getNotifyList() {
             const token = localStorage.getItem('loggedIn');
             if (!token) { return; }
-            const response = await fetch('/api/notifyList', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } });
+            const response = await fetch('/api/notifyList', { method: 'POST' });
             const data = await response.json();
             if (data.code === 200) {
                 notifyDataList = data.data;
@@ -594,7 +594,7 @@ class MoveCarFrontend {
         async function getTemplateList() {
             const token = localStorage.getItem('loggedIn');
             if (!token) { return; }
-            const response = await fetch('/api/templateList', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token } });
+            const response = await fetch('/api/templateList', { method: 'POST' });
             const data = await response.json();
             if (data.code === 200) {
                 templateDataList = data.data;
@@ -628,7 +628,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/car/list', { method:'POST', headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/car/list', { method:'POST' });
                 const data = await response.json();
                 if (data.code === 200) { renderTable(data.data); }
                 else { showToast(data.data || '获取列表失败'); }
@@ -696,7 +696,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/car/get', { method:'POST', body: JSON.stringify({ id }), headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/car/get', { method:'POST', body: JSON.stringify({ id }) });
                 const data = await response.json();
                 if (data.code === 200) {
                     const item = data.data;
@@ -969,7 +969,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/user/list', { method:'POST',headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/user/list', { method:'POST' });
                 const data = await response.json();
                 if (data.code === 200) { renderTable(data.data); }
                 else { showToast(data.data || '获取列表失败'); }
@@ -1010,7 +1010,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/user/get', {method:'POST', body: JSON.stringify({ id }), headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/user/get', {method:'POST', body: JSON.stringify({ id }) });
                 const data = await response.json();
                 if (data.code === 200) {
                     const item = data.data;
@@ -1252,7 +1252,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/template/list', { method:'POST', headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/template/list', { method:'POST' });
                 const data = await response.json();
                 if (data.code === 200) { renderTable(data.data); }
                 else { showToast(data.data || '获取列表失败'); }
@@ -1291,7 +1291,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/template/get', { method:'POST', body: JSON.stringify({ id }), headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/template/get', { method:'POST', body: JSON.stringify({ id }) });
                 const data = await response.json();
                 if (data.code === 200) {
                     const item = data.data;
@@ -1562,7 +1562,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/notify/list', { method:'POST', headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/notify/list', { method:'POST' });
                 const data = await response.json();
                 if (data.code === 200) { renderTable(data.data); }
                 else { showToast(data.data || '获取列表失败'); }
@@ -1614,7 +1614,7 @@ class MoveCarFrontend {
             if (!token) { window.location.href = '/login'; return; }
             showLoading();
             try {
-                const response = await fetch('/api/notify/get', { method:'POST', body: JSON.stringify({ id }), headers: { 'Authorization': 'Bearer ' + token } });
+                const response = await fetch('/api/notify/get', { method:'POST', body: JSON.stringify({ id }) });
                 const data = await response.json();
                 if (data.code === 200) {
                     const item = data.data;
@@ -1791,7 +1791,10 @@ class MoveCarBackend {
     const authHeader = request.headers.get("Authorization");
     if (authHeader && authHeader.startsWith("Bearer ")) {
       const token = authHeader.slice(7).trim();
-      if (token) return await this.validateToken(token);
+      if (token) {
+        const bearerUser = await this.validateToken(token);
+        if (bearerUser) return bearerUser;
+      }
     }
     const cookieToken = this.getTokenFromCookie(request, "token");
     if (cookieToken) return await this.validateToken(cookieToken);
