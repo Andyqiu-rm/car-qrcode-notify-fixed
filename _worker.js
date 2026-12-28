@@ -6,8 +6,8 @@ const config = {
   "successMessage": "您好，我已收到你的挪车通知，我正在赶来的路上，请稍等片刻！",
   "rateLimitDelay": 300,
   "rateLimitMaxRequests": 5,        // 单辆车消息通知限流（每 300 秒）
-  "callRateLimitMaxRequests": 5,    // 单辆车电话查询限流（每 300 秒）
-  "ipRateLimitMaxRequests": 30,     // 单 IP 全局限流（每 300 秒）
+  "callRateLimitMaxRequests": 20,   // 单辆车电话查询限流（每 300 秒，取号不发消息，放宽避免路人误触失败）
+  "ipRateLimitMaxRequests": 60,     // 单 IP 全局限流（每 300 秒，共享出口网络下留足余量）
   "rateLimitMessage": "我正在赶来的路上,请稍等片刻~~~",
   "canRegister": false,             // 默认关闭公开注册；首次初始化管理员需配置 BOOTSTRAP_TOKEN
   "passwordIterations": 100000
